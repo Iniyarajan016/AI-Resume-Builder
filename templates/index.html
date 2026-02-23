@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Builder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container fade-in">
+        <header>
+            <h1>AI Resume Builder</h1>
+            <p>Create a stunning, professional resume in seconds.</p>
+        </header>
+
+        <form action="/resume" method="POST" class="resume-form card">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" placeholder="E.g., Jane Doe" required>
+            </div>
+
+            <div class="form-group">
+                <label for="title">Professional Title</label>
+                <input type="text" id="title" name="title" placeholder="E.g., Senior Software Engineer" required>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group half">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+                </div>
+                <div class="form-group half">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="about">About</label>
+                <textarea id="about" name="about" rows="3" placeholder="A brief summary about yourself"
+                    required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="skills">Key Skills (comma separated)</label>
+                <input type="text" id="skills" name="skills" placeholder="Python, JavaScript, React, SQL" required>
+            </div>
+
+            <div class="form-group">
+                <label for="education">Education</label>
+                <textarea id="education" name="education" rows="4"
+                    placeholder="Degree, University Name, Graduation Year&#10;E.g., B.S. Computer Science, Stanford University, 2022"
+                    required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="experience">Work Experience</label>
+                <textarea id="experience" name="experience" rows="6"
+                    placeholder="Job Title at Company Name (Dates)&#10;- Key achievement or responsibility&#10;- Another key achievement"
+                    required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="project">Projects</label>
+                <textarea id="project" name="project" rows="4"
+                    placeholder="Project Name (Dates)&#10;- Key features or achievements" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="certifications">Certifications</label>
+                <textarea id="certifications" name="certifications" rows="3"
+                    placeholder="Certification Name, Issuing Organization, Year" required></textarea>
+            </div>
+
+            <button type="submit" class="btn primary-btn">Generate Resume</button>
+        </form>
+    </div>
+</body>
+
+</html>
